@@ -1,3 +1,4 @@
+import Ejemplo from './components/Ejemplo.jsx';
 import Header from './components/Header.jsx';
 import Guitar from './components/Guitar.jsx';
 
@@ -17,6 +18,9 @@ function App() {
           <Guitar />
           <Guitar />
         </div>
+
+         {/* Ejercicio useEffect */}
+        <Ejemplo />
       </main>
 
       <footer className="bg-dark mt-5 py-5">
