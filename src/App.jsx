@@ -1,8 +1,18 @@
+import { useState, useEffect } from 'react';
+import { db } from './data/db.js';
+
 import Ejemplo from './components/Ejemplo.jsx';
 import Header from './components/Header.jsx';
 import Guitar from './components/Guitar.jsx';
 
 function App() {
+  const [data, setData] = useState([]);
+
+  useEffect(() => {
+    setData(db);
+    console.log('Productos cargados desde db.js:', db);
+  }, []);
+
   return (
     <>
       <Header />
