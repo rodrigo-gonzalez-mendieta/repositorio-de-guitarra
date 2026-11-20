@@ -9,10 +9,20 @@ import Footer from './components/Footer.jsx';
 function App() {
   const [data, setData] = useState([]);
 
+  // Página 20: estado del carrito con useState.
+  const [cart, setCart] = useState([]);
+
   useEffect(() => {
     setData(db);
     console.log('Productos cargados desde db.js:', db);
   }, []);
+
+  // Página 20: función para agregar productos al carrito.
+  function addToCart(item) {
+    console.log("ya existe el producto...");
+    setCart([...cart, item]);
+    console.log(cart);
+  }
 
   return (
     <>
@@ -24,8 +34,12 @@ function App() {
         </h2>
 
         <div className="row mt-5">
-          {data.map(() => (
-            <Guitar />
+          {data.map((guitar) => (
+            <Guitar
+              key={guitar.id}
+              guitar={guitar}
+              addToCart={addToCart}
+            />
           ))}
         </div>
 
