@@ -5,6 +5,7 @@ export default function Header({
   removeFromCart,
   increaseQuantity,
   decreaseQuantity,
+  clearCart,
 }) {
   // Páginas 26-28: variable derivada que decide si el carrito está vacío.
   const isEmpty = () => cart.length === 0;
@@ -99,6 +100,7 @@ export default function Header({
 
                 <button
                   className="btn btn-dark w-100 mt-3 p-2"
+                  onClick={clearCart}
                 >
                   Vaciar Carrito
                 </button>

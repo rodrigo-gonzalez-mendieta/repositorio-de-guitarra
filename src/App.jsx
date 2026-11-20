@@ -68,6 +68,11 @@ function App() {
     setCart(updateQuantity);
   }
 
+  // Páginas 32-33: vaciar el carrito.
+  function clearCart() {
+    setCart([]);
+  }
+
   return (
     <>
       <Header
@@ -75,6 +80,7 @@ function App() {
         removeFromCart={removeFromCart}
         increaseQuantity={increaseQuantity}
         decreaseQuantity={decreaseQuantity}
+        clearCart={clearCart}
       />
 
       <main className="container-xl mt-5">
