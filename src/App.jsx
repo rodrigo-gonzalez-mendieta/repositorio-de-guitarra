@@ -17,11 +17,18 @@ function App() {
     console.log('Productos cargados desde db.js:', db);
   }, []);
 
-  // Página 20: función para agregar productos al carrito.
+  // Páginas 20-22: agregar al carrito. Si ya existe incrementa su cantidad,
+  // si no existe lo agrega por primera vez con cantidad 1.
   function addToCart(item) {
-    console.log("ya existe el producto...");
-    setCart([...cart, item]);
-    console.log(cart);
+    const existGuitar = cart.findIndex(guitar => guitar.id === item.id);
+    if (existGuitar >= 0) {
+      const updateCart = [...cart];
+      updateCart[existGuitar].quantity++;
+      setCart(updateCart);
+    } else {
+      item.quantity = 1;
+      setCart([...cart, item]);
+    }
   }
 
   return (
