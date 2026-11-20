@@ -31,10 +31,16 @@ function App() {
     }
   }
 
+  // Páginas 30-31: eliminar un producto del carrito filtrando por id.
+  function removeFromCart(id) {
+    setCart(prevCart => prevCart.filter(guitar => guitar.id !== id));
+  }
+
   return (
     <>
       <Header
         cart={cart}
+        removeFromCart={removeFromCart}
       />
 
       <main className="container-xl mt-5">

@@ -1,6 +1,9 @@
 // Páginas 23-33: el Header recibe el carrito y las funciones de App.jsx
 // mediante props para poder mostrar y modificar los productos.
-export default function Header({ cart }) {
+export default function Header({
+  cart,
+  removeFromCart,
+}) {
   // Páginas 26-28: variable derivada que decide si el carrito está vacío.
   const isEmpty = () => cart.length === 0;
 
@@ -75,6 +78,7 @@ export default function Header({ cart }) {
                             <button
                               className="btn btn-danger"
                               type="button"
+                              onClick={() => removeFromCart(guitar.id)}
                             >
                               X
                             </button>
