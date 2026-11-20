@@ -4,6 +4,10 @@ export default function Header({ cart }) {
   // Páginas 26-28: variable derivada que decide si el carrito está vacío.
   const isEmpty = () => cart.length === 0;
 
+  // Páginas 28-30: total a pagar calculado con reduce.
+  const cartTotal = () =>
+    cart.reduce((total, item) => total + (item.price * item.quantity), 0);
+
   return (
     <header className="py-5 header">
       <div className="container-xl">
@@ -82,7 +86,7 @@ export default function Header({ cart }) {
                 )}
 
                 <p className="text-end">
-                  Total pagar: <span className="fw-bold">$899</span>
+                  Total pagar: <span className="fw-bold">${cartTotal()}</span>
                 </p>
 
                 <button
