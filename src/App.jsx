@@ -6,6 +6,9 @@ import Header from './components/Header.jsx';
 import Guitar from './components/Guitar.jsx';
 import Footer from './components/Footer.jsx';
 
+// Límite de unidades por producto (página 32)
+const MAX_QUANTITY = 5;
+
 function App() {
   const [data, setData] = useState([]);
 
@@ -36,11 +39,42 @@ function App() {
     setCart(prevCart => prevCart.filter(guitar => guitar.id !== id));
   }
 
+  // Páginas 31-32: incrementar la cantidad sin mutar el arreglo original,
+  // respetando el máximo permitido.
+  function increaseQuantity(id) {
+    const updateQuantity = cart.map(guitar => {
+      if (guitar.id === id && guitar.quantity < MAX_QUANTITY) {
+        return {
+          ...guitar,
+          quantity: guitar.quantity + 1,
+        };
+      }
+      return guitar;
+    });
+    setCart(updateQuantity);
+  }
+
+  // Página 32: decremento de la cantidad (reto del documento).
+  function decreaseQuantity(id) {
+    const updateQuantity = cart.map(guitar => {
+      if (guitar.id === id && guitar.quantity > 1) {
+        return {
+          ...guitar,
+          quantity: guitar.quantity - 1,
+        };
+      }
+      return guitar;
+    });
+    setCart(updateQuantity);
+  }
+
   return (
     <>
       <Header
         cart={cart}
         removeFromCart={removeFromCart}
+        increaseQuantity={increaseQuantity}
+        decreaseQuantity={decreaseQuantity}
       />
 
       <main className="container-xl mt-5">

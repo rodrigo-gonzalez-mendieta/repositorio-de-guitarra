@@ -3,6 +3,8 @@
 export default function Header({
   cart,
   removeFromCart,
+  increaseQuantity,
+  decreaseQuantity,
 }) {
   // Páginas 26-28: variable derivada que decide si el carrito está vacío.
   const isEmpty = () => cart.length === 0;
@@ -63,6 +65,7 @@ export default function Header({
                             <button
                               type="button"
                               className="btn btn-dark"
+                              onClick={() => decreaseQuantity(guitar.id)}
                             >
                               -
                             </button>
@@ -70,6 +73,7 @@ export default function Header({
                             <button
                               type="button"
                               className="btn btn-dark"
+                              onClick={() => increaseQuantity(guitar.id)}
                             >
                               +
                             </button>
