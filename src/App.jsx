@@ -12,13 +12,33 @@ const MAX_QUANTITY = 5;
 function App() {
   const [data, setData] = useState([]);
 
-  // Página 20: estado del carrito con useState.
-  const [cart, setCart] = useState([]);
+  // Páginas 20 y 33-34: estado del carrito, se lee de localStorage para que
+  // los productos seleccionados no desaparezcan al recargar la página.
+  const [cart, setCart] = useState(() => {
+    try {
+      const storedCart = localStorage.getItem('cart');
+      return storedCart ? JSON.parse(storedCart) : [];
+    } catch (error) {
+      console.error('Error leyendo el carrito de localStorage:', error);
+      return [];
+    }
+  });
 
   useEffect(() => {
     setData(db);
     console.log('Productos cargados desde db.js:', db);
   }, []);
+
+  // Página 34: en vez de guardar el carrito manualmente (lo que causaba la
+  // inconsistencia de la página 33), usamos useEffect. Se ejecuta cada vez
+  // que `cart` cambia, por lo que siempre guarda el valor actualizado.
+  useEffect(() => {
+    try {
+      localStorage.setItem('cart', JSON.stringify(cart));
+    } catch (error) {
+      console.error('Error guardando el carrito en localStorage:', error);
+    }
+  }, [cart]);
 
   // Páginas 20-22: agregar al carrito. Si ya existe incrementa su cantidad,
   // si no existe lo agrega por primera vez con cantidad 1.
